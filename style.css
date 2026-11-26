@@ -2,11 +2,13 @@
    ALGEMENE OPMAAK
 ========================= */
 
+/* De body is de basis van de hele website.
+   De selector body zorgt dat deze opmaak voor de hele pagina geldt. */
 body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background-color: white;
-    color: black;
+    margin: 0; /* Haalt de standaard buitenruimte weg. */
+    font-family: Arial, sans-serif; /* Bepaalt het lettertype. */
+    background-color: white; /* Bepaalt de achtergrondkleur van de pagina. */
+    color: black; /* Bepaalt de standaard tekstkleur. */
 }
 
 
@@ -14,22 +16,25 @@ body {
    GROENE BOVENBALK
 ========================= */
 
+/* De class-selector .header geeft de bovenbalk zijn opmaak.
+   De hoogte en breedte worden bepaald door height, padding en box-sizing. */
 .header {
-    background-color: #4CAF50;
-    height: 150px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    position: relative;
-    padding: 0 20px;
-    box-sizing: border-box;
+    background-color: #4CAF50; /* Geeft de bovenbalk een groene kleur. */
+    height: 150px; /* Bepaalt de hoogte van de bovenbalk. */
+    display: flex; /* Zet de inhoud in een flex-indeling. */
+    justify-content: center; /* Centreert de inhoud horizontaal. */
+    align-items: center; /* Centreert de inhoud verticaal. */
+    position: relative; /* Maakt positionering van de knoppen binnen de balk mogelijk. */
+    padding: 0 20px; /* Geeft links en rechts 20 pixels binnenruimte. */
+    box-sizing: border-box; /* Rekent padding mee binnen de opgegeven hoogte. */
 }
 
+/* De selector .header h1 kiest alleen de h1-kop in de bovenbalk. */
 .header h1 {
-    margin: 0;
-    color: white;
-    font-size: 30px;
-    text-align: center;
+    margin: 0; /* Verwijdert de standaardmarge rond de titel. */
+    color: white; /* Maakt de titeltekst wit. */
+    font-size: 30px; /* Bepaalt de tekstgrootte van de titel. */
+    text-align: center; /* Centreert de titeltekst. */
 }
 
 
@@ -37,26 +42,28 @@ body {
    HOME-KNOP
 ========================= */
 
+/* De class-selector .home-button bepaalt de plek en vorm van de Home-link. */
 .home-button {
-    position: absolute;
-    top: 20px;
-    left: 20px;
+    position: absolute; /* Plaatst de knop los van de normale flex-indeling. */
+    top: 20px; /* Zet de knop 20 pixels vanaf de bovenkant. */
+    left: 20px; /* Zet de knop 20 pixels vanaf de linkerkant. */
 
-    color: white;
-    background-color: transparent;
+    color: white; /* Maakt de tekst wit. */
+    background-color: transparent; /* Maakt de achtergrond doorzichtig. */
 
-    padding: 10px 16px;
-    border-radius: 8px;
+    padding: 10px 16px; /* Geeft binnenruimte: 10px boven/onder en 16px links/rechts. */
+    border-radius: 8px; /* Rondt de hoeken af. */
 
-    text-decoration: none;
-    font-size: 15px;
-    font-weight: 600;
+    text-decoration: none; /* Haalt de standaard onderstreping van de link weg. */
+    font-size: 15px; /* Bepaalt de tekstgrootte. */
+    font-weight: 600; /* Maakt de tekst iets dikker. */
 
-    transition: background-color 0.2s ease;
+    transition: background-color 0.2s ease; /* Laat de achtergrondkleur geleidelijk veranderen. */
 }
 
+/* De :hover-selector geldt wanneer de muis boven de Home-knop staat. */
 .home-button:hover {
-    background-color: rgba(255, 255, 255, 0.18);
+    background-color: rgba(255, 255, 255, 0.18); /* Geeft de knop dan een licht transparante achtergrond. */
 }
 
 
@@ -64,31 +71,34 @@ body {
    DROPDOWNMENU
 ========================= */
 
+/* De class-selector .dropdown plaatst het menu rechtsboven in de header. */
 .dropdown {
-    position: absolute;
-    top: 20px;
-    right: 20px;
+    position: absolute; /* Maakt een vaste positie binnen de header mogelijk. */
+    top: 20px; /* Plaatst het menu 20 pixels vanaf de bovenkant. */
+    right: 20px; /* Plaatst het menu 20 pixels vanaf de rechterkant. */
 }
 
+/* De selector .dropdown-button kiest de knop waarmee het menu wordt aangeduid. */
 .dropdown-button {
-    background-color: transparent;
-    color: white;
+    background-color: transparent; /* Maakt de knopachtergrond doorzichtig. */
+    color: white; /* Maakt de tekst wit. */
 
-    padding: 10px 16px;
+    padding: 10px 16px; /* Geeft binnenruimte rond de tekst. */
 
-    border: none;
-    border-radius: 8px;
+    border: none; /* Verwijdert de standaardrand van de knop. */
+    border-radius: 8px; /* Rondt de hoeken af. */
 
-    cursor: pointer;
+    cursor: pointer; /* Verandert de muisaanwijzer in een handje. */
 
-    font-size: 15px;
-    font-weight: 600;
+    font-size: 15px; /* Bepaalt de tekstgrootte. */
+    font-weight: 600; /* Maakt de tekst iets dikker. */
 
-    transition: background-color 0.2s ease;
+    transition: background-color 0.2s ease; /* Laat de achtergrondkleur geleidelijk veranderen. */
 }
 
+/* De :hover-selector geldt wanneer de muis boven de dropdownknop staat. */
 .dropdown-button:hover {
-    background-color: rgba(255, 255, 255, 0.18);
+    background-color: rgba(255, 255, 255, 0.18); /* Geeft de knop een lichte achtergrond bij hover. */
 }
 
 
@@ -96,49 +106,53 @@ body {
    DROPDOWN INHOUD
 ========================= */
 
+/* Deze selector bepaalt de vorm en positie van de uitgeklapte menulijst. */
 .dropdown-content {
-    display: none;
+    display: none; /* Verbergt het menu totdat de muis boven de dropdown staat. */
 
-    position: absolute;
-    right: 0;
-    top: calc(100% + 8px);
+    position: absolute; /* Plaatst de lijst los van de normale inhoud. */
+    right: 0; /* Lijnt de lijst uit aan de rechterkant van de dropdown. */
+    top: calc(100% + 8px); /* Plaatst de lijst 8 pixels onder de dropdownknop. */
 
-    background-color: white;
+    background-color: white; /* Geeft de menulijst een witte achtergrond. */
 
-    min-width: 240px;
+    min-width: 240px; /* Zorgt dat de lijst minimaal 240 pixels breed is. */
 
-    border-radius: 12px;
+    border-radius: 12px; /* Rondt de hoeken van de lijst af. */
 
-    overflow: hidden;
+    overflow: hidden; /* Verbergt inhoud die buiten de afgeronde hoeken valt. */
 
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.18);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.18); /* Geeft de lijst een schaduw. */
 
-    z-index: 100;
+    z-index: 100; /* Zorgt dat de lijst boven andere elementen verschijnt. */
 }
 
+/* Deze selector kiest de links die in het dropdownmenu staan. */
 .dropdown-content a {
-    display: block;
+    display: block; /* Maakt iedere link een eigen regel. */
 
-    padding: 13px 16px;
+    padding: 13px 16px; /* Geeft binnenruimte rond de linktekst. */
 
-    color: #333;
-    text-decoration: none;
+    color: #333; /* Geeft de linktekst een donkergrijze kleur. */
+    text-decoration: none; /* Verwijdert de standaard onderstreping. */
 
-    text-align: left;
+    text-align: left; /* Lijnt de tekst links uit. */
 
-    font-size: 15px;
+    font-size: 15px; /* Bepaalt de tekstgrootte. */
 
     transition: background-color 0.2s ease,
-                color 0.2s ease;
+                color 0.2s ease; /* Laat achtergrond- en tekstkleur geleidelijk veranderen. */
 }
 
+/* De :hover-selector geldt wanneer de muis boven een menu-link staat. */
 .dropdown-content a:hover {
-    background-color: #eaf5eb;
-    color: #369b3b;
+    background-color: #eaf5eb; /* Geeft de link een lichtgroene achtergrond. */
+    color: #369b3b; /* Verandert de tekstkleur naar groen. */
 }
 
+/* Deze selector laat het dropdownmenu zien wanneer de muis boven de dropdown staat. */
 .dropdown:hover .dropdown-content {
-    display: block;
+    display: block; /* Maakt de menulijst zichtbaar. */
 }
 
 
@@ -146,45 +160,49 @@ body {
    HOME PAGINA
 ========================= */
 
+/* De selector .blokken bepaalt de indeling van de blokken op de homepage. */
 .blokken {
-    display: flex;
-    flex-direction: row;
-    gap: 30px;
+    display: flex; /* Zet de blokken naast elkaar. */
+    flex-direction: row; /* Laat de blokken horizontaal naast elkaar staan. */
+    gap: 30px; /* Bepaalt de ruimte tussen de blokken. */
 
-    width: 90%;
-    max-width: 1000px;
+    width: 90%; /* Laat de container 90% van de beschikbare breedte innemen. */
+    max-width: 1000px; /* Zorgt dat de container niet breder wordt dan 1000 pixels. */
 
-    margin: 60px auto;
+    margin: 60px auto; /* Geeft boven/onder 60px ruimte en centreert horizontaal. */
 
-    box-sizing: border-box;
+    box-sizing: border-box; /* Rekent padding en randen mee binnen de breedte. */
 }
 
+/* De selector .blok bepaalt de opmaak van ieder afzonderlijk homepageblok. */
 .blok {
-    width: 50%;
-    min-height: 250px;
+    width: 50%; /* Geeft ieder blok de helft van de beschikbare breedte. */
+    min-height: 250px; /* Zorgt dat een blok minimaal 250 pixels hoog is. */
 
-    padding: 30px;
+    padding: 30px; /* Geeft binnenruimte rond de inhoud. */
 
-    background-color: #4CAF50;
-    color: black;
+    background-color: #4CAF50; /* Geeft het blok een groene achtergrond. */
+    color: black; /* Maakt de tekst in het blok zwart. */
 
-    border-radius: 15px;
+    border-radius: 15px; /* Rondt de hoeken af. */
 
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.45);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.45); /* Geeft het blok een schaduw. */
 
-    box-sizing: border-box;
+    box-sizing: border-box; /* Rekent padding mee binnen de opgegeven breedte. */
 
-    text-align: left;
+    text-align: left; /* Lijnt de tekst links uit. */
 }
 
+/* Deze selector kiest de h2-koppen binnen een homepageblok. */
 .blok h2 {
-    margin-top: 0;
-    color: black;
+    margin-top: 0; /* Verwijdert de standaardruimte boven de kop. */
+    color: black; /* Maakt de koptekst zwart. */
 }
 
+/* Deze selector kiest de alinea's binnen een homepageblok. */
 .blok p {
-    font-size: 17px;
-    line-height: 1.6;
+    font-size: 17px; /* Bepaalt de tekstgrootte. */
+    line-height: 1.6; /* Bepaalt de ruimte tussen tekstregels. */
 }
 
 
@@ -192,23 +210,26 @@ body {
    ANDERE PAGINA'S
 ========================= */
 
+/* De selector .content bepaalt de breedte en plaatsing van de inhoud op andere pagina's. */
 .content {
-    width: 90%;
-    max-width: 1000px;
+    width: 90%; /* Laat de inhoud 90% van de beschikbare breedte innemen. */
+    max-width: 1000px; /* Beperkt de maximale breedte tot 1000 pixels. */
 
-    margin: 50px auto;
-    padding: 30px;
+    margin: 50px auto; /* Geeft boven/onder 50px ruimte en centreert de inhoud. */
+    padding: 30px; /* Geeft binnenruimte rond de inhoud. */
 
-    box-sizing: border-box;
+    box-sizing: border-box; /* Rekent padding mee binnen de breedte. */
 }
 
+/* Deze selector kiest de h2-koppen binnen de content-container. */
 .content h2 {
-    color: #4CAF50;
+    color: #4CAF50; /* Maakt de koptekst groen. */
 }
 
+/* Deze selector kiest de alinea's binnen de content-container. */
 .content p {
-    font-size: 17px;
-    line-height: 1.6;
+    font-size: 17px; /* Bepaalt de tekstgrootte. */
+    line-height: 1.6; /* Bepaalt de ruimte tussen tekstregels. */
 }
 
 
@@ -216,74 +237,83 @@ body {
    BINAIR STELSEL
 ========================= */
 
+/* De selector .binair-blok bepaalt de opmaak van het groene binaire uitlegblok. */
 .binair-blok {
-    display: flex;
-    align-items: center;
-    gap: 40px;
+    display: flex; /* Zet de inhoud in een flex-indeling. */
+    align-items: center; /* Centreert de onderdelen verticaal. */
+    gap: 40px; /* Bepaalt de ruimte tussen de onderdelen. */
 
-    width: 90%;
-    max-width: 1000px;
+    width: 90%; /* Laat het blok 90% van de beschikbare breedte innemen. */
+    max-width: 1000px; /* Beperkt de maximale breedte tot 1000 pixels. */
 
-    margin: 40px auto;
-    padding: 30px;
+    margin: 40px auto; /* Geeft boven/onder 40px ruimte en centreert het blok. */
+    padding: 30px; /* Geeft binnenruimte rond de inhoud. */
 
-    background-color: #4CAF50;
-    color: black;
+    background-color: #4CAF50; /* Geeft het blok een groene achtergrond. */
+    color: black; /* Maakt de tekst zwart. */
 
-    border-radius: 15px;
+    border-radius: 15px; /* Rondt de hoeken af. */
 
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.45);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.45); /* Geeft het blok een schaduw. */
 
-    box-sizing: border-box;
+    box-sizing: border-box; /* Rekent padding mee binnen de breedte. */
 }
 
+/* De selector .binair-tekst bepaalt de breedte van het tekstgedeelte. */
 .binair-tekst {
-    width: 50%;
+    width: 50%; /* Laat het tekstgedeelte de helft van de ruimte innemen. */
 }
 
+/* Deze selector kiest de h2-koppen binnen het tekstgedeelte. */
 .binair-tekst h2 {
-    margin-top: 0;
-    color: black;
+    margin-top: 0; /* Verwijdert de standaardruimte boven de kop. */
+    color: black; /* Maakt de koptekst zwart. */
 }
 
+/* Deze selector kiest de alinea's binnen het tekstgedeelte. */
 .binair-tekst p {
-    font-size: 17px;
-    line-height: 1.6;
+    font-size: 17px; /* Bepaalt de tekstgrootte. */
+    line-height: 1.6; /* Bepaalt de ruimte tussen tekstregels. */
 }
 
+/* De selector .binair-game bepaalt de breedte en uitlijning van het spel. */
 .binair-game {
-    width: 50%;
-    text-align: center;
+    width: 50%; /* Laat het spelgedeelte de helft van de ruimte innemen. */
+    text-align: center; /* Centreert de inhoud van het spelgedeelte. */
 }
 
+/* Deze selector kiest de h2-koppen boven het spel. */
 .binair-game h2 {
-    margin-top: 0;
-    color: black;
+    margin-top: 0; /* Verwijdert de standaardruimte boven de kop. */
+    color: black; /* Maakt de koptekst zwart. */
 }
 
+/* Deze selector kiest het iframe waarin het spel wordt getoond. */
 .binair-game iframe {
-    width: 100%;
-    height: 350px;
+    width: 100%; /* Laat het iframe de volledige breedte van het spelgedeelte innemen. */
+    height: 350px; /* Bepaalt de hoogte van het iframe. */
 
-    border: none;
-    border-radius: 10px;
+    border: none; /* Verwijdert de rand van het iframe. */
+    border-radius: 10px; /* Rondt de hoeken af. */
 
-    background-color: white;
+    background-color: white; /* Geeft het iframe een witte achtergrond. */
 }
 
+/* De selector .binair-foto bepaalt de breedte en uitlijning van het fotogedeelte. */
 .binair-foto {
-    width: 50%;
-    text-align: center;
+    width: 50%; /* Laat het fotogedeelte de helft van de ruimte innemen. */
+    text-align: center; /* Centreert de foto. */
 }
 
+/* Deze selector kiest afbeeldingen binnen het fotogedeelte. */
 .binair-foto img {
-    max-width: 100%;
-    height: auto;
-    max-height: 350px;
+    max-width: 100%; /* Zorgt dat de afbeelding niet breder wordt dan het fotogedeelte. */
+    height: auto; /* Behoudt de verhouding van de afbeelding. */
+    max-height: 350px; /* Beperkt de maximale hoogte tot 350 pixels. */
 
-    object-fit: contain;
+    object-fit: contain; /* Laat de volledige afbeelding binnen de beschikbare ruimte passen. */
 
-    border-radius: 10px;
+    border-radius: 10px; /* Rondt de hoeken van de afbeelding af. */
 }
 
 
@@ -291,30 +321,30 @@ body {
    INVOER - VERWERKING - UITVOER
 ================================================== */
 
-
 /* =========================
    GROENE TEKSTBLOKKEN
 ========================= */
 
+/* De selector .ivo-blok bepaalt de opmaak van de groene IVO-blokken. */
 .ivo-blok {
-    display: flex;
-    align-items: center;
-    gap: 40px;
+    display: flex; /* Zet de inhoud in een flex-indeling. */
+    align-items: center; /* Centreert de onderdelen verticaal. */
+    gap: 40px; /* Bepaalt de ruimte tussen de onderdelen. */
 
-    width: 90%;
-    max-width: 1000px;
+    width: 90%; /* Laat het blok 90% van de beschikbare breedte innemen. */
+    max-width: 1000px; /* Beperkt de maximale breedte tot 1000 pixels. */
 
-    margin: 40px auto;
-    padding: 30px;
+    margin: 40px auto; /* Geeft boven/onder 40px ruimte en centreert het blok. */
+    padding: 30px; /* Geeft binnenruimte rond de inhoud. */
 
-    background-color: #4CAF50;
-    color: black;
+    background-color: #4CAF50; /* Geeft het blok een groene achtergrond. */
+    color: black; /* Maakt de tekst zwart. */
 
-    border-radius: 15px;
+    border-radius: 15px; /* Rondt de hoeken af. */
 
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.45);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.45); /* Geeft het blok een schaduw. */
 
-    box-sizing: border-box;
+    box-sizing: border-box; /* Rekent padding mee binnen de breedte. */
 }
 
 
@@ -322,23 +352,27 @@ body {
    TEKST IN IVO BLOKKEN
 ========================= */
 
+/* De selector .ivo-tekst bepaalt de breedte van het tekstgedeelte. */
 .ivo-tekst {
-    width: 100%;
+    width: 100%; /* Laat het tekstgedeelte de volledige beschikbare breedte innemen. */
 }
 
+/* Deze selector kiest de h2-koppen in de IVO-tekst. */
 .ivo-tekst h2 {
-    margin-top: 0;
-    color: black;
+    margin-top: 0; /* Verwijdert de standaardruimte boven de kop. */
+    color: black; /* Maakt de koptekst zwart. */
 }
 
+/* Deze selector kiest de h3-koppen in de IVO-tekst. */
 .ivo-tekst h3 {
-    margin-bottom: 5px;
-    color: black;
+    margin-bottom: 5px; /* Bepaalt de ruimte onder de kop. */
+    color: black; /* Maakt de koptekst zwart. */
 }
 
+/* Deze selector kiest de alinea's in de IVO-tekst. */
 .ivo-tekst p {
-    font-size: 17px;
-    line-height: 1.6;
+    font-size: 17px; /* Bepaalt de tekstgrootte. */
+    line-height: 1.6; /* Bepaalt de ruimte tussen tekstregels. */
 }
 
 
@@ -346,29 +380,33 @@ body {
    IVO BLOK MET FOTO
 ========================= */
 
+/* Deze selector geldt voor een IVO-blok waarin ook een foto staat. */
 .ivo-blok-met-foto {
-    display: flex;
-    align-items: center;
+    display: flex; /* Zet tekst en foto naast elkaar. */
+    align-items: center; /* Centreert tekst en foto verticaal. */
 }
 
+/* Deze selector bepaalt de breedte van de tekst in een blok met foto. */
 .ivo-blok-met-foto .ivo-tekst {
-    width: 55%;
+    width: 55%; /* Geeft het tekstgedeelte 55% van de breedte. */
 }
 
+/* De selector .ivo-foto bepaalt de breedte en uitlijning van de foto. */
 .ivo-foto {
-    width: 45%;
-    text-align: center;
+    width: 45%; /* Geeft het fotogedeelte 45% van de breedte. */
+    text-align: center; /* Centreert de foto. */
 }
 
+/* Deze selector kiest afbeeldingen binnen het IVO-fotogedeelte. */
 .ivo-foto img {
-    max-width: 100%;
-    max-height: 350px;
+    max-width: 100%; /* Zorgt dat de afbeelding niet breder wordt dan het fotogedeelte. */
+    max-height: 350px; /* Beperkt de maximale hoogte tot 350 pixels. */
 
-    height: auto;
+    height: auto; /* Behoudt de verhouding van de afbeelding. */
 
-    object-fit: contain;
+    object-fit: contain; /* Laat de volledige afbeelding binnen de beschikbare ruimte passen. */
 
-    border-radius: 10px;
+    border-radius: 10px; /* Rondt de hoeken van de afbeelding af. */
 }
 
 
@@ -376,31 +414,34 @@ body {
    VIDEO BLOK
 ========================= */
 
+/* De selector .ivo-video-blok bepaalt de opmaak van het groene videoblok. */
 .ivo-video-blok {
-    width: 90%;
-    max-width: 1000px;
+    width: 90%; /* Laat het blok 90% van de beschikbare breedte innemen. */
+    max-width: 1000px; /* Beperkt de maximale breedte tot 1000 pixels. */
 
-    margin: 40px auto;
-    padding: 30px;
+    margin: 40px auto; /* Geeft boven/onder 40px ruimte en centreert het blok. */
+    padding: 30px; /* Geeft binnenruimte rond de inhoud. */
 
-    background-color: #4CAF50;
-    color: black;
+    background-color: #4CAF50; /* Geeft het blok een groene achtergrond. */
+    color: black; /* Maakt de tekst zwart. */
 
-    border-radius: 15px;
+    border-radius: 15px; /* Rondt de hoeken af. */
 
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.45);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.45); /* Geeft het blok een schaduw. */
 
-    box-sizing: border-box;
+    box-sizing: border-box; /* Rekent padding mee binnen de breedte. */
 }
 
+/* Deze selector kiest de h2-koppen in het videoblok. */
 .ivo-video-blok h2 {
-    margin-top: 0;
-    color: black;
+    margin-top: 0; /* Verwijdert de standaardruimte boven de kop. */
+    color: black; /* Maakt de koptekst zwart. */
 }
 
+/* Deze selector kiest de alinea's in het videoblok. */
 .ivo-video-blok p {
-    font-size: 17px;
-    line-height: 1.6;
+    font-size: 17px; /* Bepaalt de tekstgrootte. */
+    line-height: 1.6; /* Bepaalt de ruimte tussen tekstregels. */
 }
 
 
@@ -408,21 +449,23 @@ body {
    VIDEO
 ========================= */
 
+/* De selector .ivo-video bepaalt de breedte en verhouding van de video. */
 .ivo-video {
-    width: 100%;
-    max-width: 700px;
+    width: 100%; /* Laat de video-container de beschikbare breedte innemen. */
+    max-width: 700px; /* Beperkt de maximale breedte tot 700 pixels. */
 
-    margin: 25px auto;
+    margin: 25px auto; /* Geeft boven/onder 25px ruimte en centreert de video. */
 
-    aspect-ratio: 16 / 9;
+    aspect-ratio: 16 / 9; /* Houdt de breedbeeldverhouding van de video aan. */
 }
 
+/* Deze selector kiest het iframe waarin de video wordt afgespeeld. */
 .ivo-video iframe {
-    width: 100%;
-    height: 100%;
+    width: 100%; /* Laat het iframe de volledige containerbreedte innemen. */
+    height: 100%; /* Laat het iframe de volledige containerhoogte innemen. */
 
-    border: none;
-    border-radius: 10px;
+    border: none; /* Verwijdert de rand van het iframe. */
+    border-radius: 10px; /* Rondt de hoeken af. */
 }
 
 
@@ -430,12 +473,13 @@ body {
    FOOTER
 ========================= */
 
+/* De footer is het onderste gedeelte van de pagina. */
 footer {
-    text-align: center;
+    text-align: center; /* Centreert de tekst in de footer. */
 
-    padding: 20px;
+    padding: 20px; /* Geeft binnenruimte rond de inhoud. */
 
-    margin-top: 40px;
+    margin-top: 40px; /* Geeft 40 pixels ruimte boven de footer. */
 }
 
 
@@ -443,131 +487,139 @@ footer {
    TELEFOON
 ================================================== */
 
+/* Deze media query past de opmaak aan wanneer het scherm maximaal 700 pixels breed is. */
 @media (max-width: 700px) {
 
     /* Header */
 
     .header {
-        height: 130px;
+        height: 130px; /* Maakt de bovenbalk lager op een klein scherm. */
     }
 
     .header h1 {
-        font-size: 23px;
+        font-size: 23px; /* Maakt de titel kleiner op een klein scherm. */
 
-        /* zorgt dat de titel niet tegen de knoppen komt */
-        max-width: 55%;
+        /* Zorgt dat de titel niet tegen de knoppen komt. */
+        max-width: 55%; /* Beperkt de maximale breedte van de titel. */
     }
 
     .home-button {
-        top: 12px;
-        left: 12px;
+        top: 12px; /* Zet de Home-knop dichter bij de bovenkant. */
+        left: 12px; /* Zet de Home-knop dichter bij de linkerkant. */
 
-        padding: 8px 12px;
+        padding: 8px 12px; /* Maakt de knop kleiner. */
 
-        font-size: 14px;
+        font-size: 14px; /* Maakt de tekst kleiner. */
     }
 
     .dropdown {
-        top: 12px;
-        right: 12px;
+        top: 12px; /* Zet het dropdownmenu dichter bij de bovenkant. */
+        right: 12px; /* Zet het dropdownmenu dichter bij de rechterkant. */
     }
 
     .dropdown-button {
-        padding: 8px 12px;
+        padding: 8px 12px; /* Maakt de dropdownknop kleiner. */
 
-        font-size: 14px;
+        font-size: 14px; /* Maakt de tekst kleiner. */
     }
 
     .dropdown-content {
-        min-width: 210px;
+        min-width: 210px; /* Maakt de minimale breedte van het menu kleiner. */
     }
 
 
     /* Home */
 
     .blokken {
-        flex-direction: column;
+        flex-direction: column; /* Zet de homepageblokken onder elkaar. */
     }
 
     .blok {
-        width: 100%;
+        width: 100%; /* Laat ieder homepageblok de volledige breedte innemen. */
     }
 
 
     /* Binair */
 
     .binair-blok {
-        flex-direction: column;
-        align-items: stretch;
+        flex-direction: column; /* Zet de onderdelen onder elkaar. */
+        align-items: stretch; /* Laat de onderdelen de beschikbare breedte innemen. */
     }
 
     .binair-tekst,
     .binair-game,
     .binair-foto {
-        width: 100%;
+        width: 100%; /* Laat tekst, spel en foto de volledige breedte innemen. */
     }
 
     .binair-game iframe {
-        height: 300px;
+        height: 300px; /* Maakt het spel-iframe lager op een klein scherm. */
     }
 
 
     /* IVO */
 
     .ivo-blok {
-        flex-direction: column;
-        align-items: stretch;
+        flex-direction: column; /* Zet de onderdelen van het IVO-blok onder elkaar. */
+        align-items: stretch; /* Laat de onderdelen de beschikbare breedte innemen. */
     }
 
     .ivo-blok-met-foto .ivo-tekst {
-        width: 100%;
+        width: 100%; /* Laat het tekstgedeelte de volledige breedte innemen. */
     }
 
     .ivo-foto {
-        width: 100%;
+        width: 100%; /* Laat het fotogedeelte de volledige breedte innemen. */
     }
 
     .ivo-foto img {
-        max-height: 300px;
+        max-height: 300px; /* Beperkt de maximale fotohoogte op een klein scherm. */
     }
 
     .ivo-video-blok {
-        width: 90%;
+        width: 90%; /* Houdt het videoblok op 90% van de schermbreedte. */
     }
 }
+
+
 /* =========================
    ARTIKEL KNOP
 ========================= */
 
+/* De selector .artikel-info bepaalt de opmaak van het artikelinformatieblok. */
 .artikel-info {
-    background-color: rgba(255,255,255,0.3);
-    padding: 25px;
-    border-radius: 12px;
-    margin-top: 20px;
+    background-color: rgba(255,255,255,0.3); /* Geeft het blok een transparant witte achtergrond. */
+    padding: 25px; /* Geeft binnenruimte rond de inhoud. */
+    border-radius: 12px; /* Rondt de hoeken af. */
+    margin-top: 20px; /* Geeft 20 pixels ruimte boven het blok. */
 }
 
+/* De selector .artikel-titel bepaalt de opmaak van de artikeltitel. */
 .artikel-titel {
-    font-size: 20px;
-    font-weight: bold;
-    line-height: 1.4;
+    font-size: 20px; /* Bepaalt de tekstgrootte. */
+    font-weight: bold; /* Maakt de titel vetgedrukt. */
+    line-height: 1.4; /* Bepaalt de ruimte tussen tekstregels. */
 }
 
+/* Deze selector kiest alinea's binnen het artikelinformatieblok. */
 .artikel-info p {
-    margin-bottom: 10px;
+    margin-bottom: 10px; /* Geeft 10 pixels ruimte onder iedere alinea. */
 }
 
+/* De selector .artikel-knop bepaalt de vorm en opmaak van de artikelknop. */
 .artikel-knop {
-    display: inline-block;
-    margin-top: 15px;
-    padding: 12px 20px;
-    background-color: #333;
-    color: white;
-    text-decoration: none;
-    border-radius: 6px;
-    font-size: 16px;
-    font-weight: bold;
+    display: inline-block; /* Laat de link zich gedragen als een knop. */
+    margin-top: 15px; /* Geeft 15 pixels ruimte boven de knop. */
+    padding: 12px 20px; /* Geeft binnenruimte rond de knoptekst. */
+    background-color: #333; /* Geeft de knop een donkergrijze achtergrond. */
+    color: white; /* Maakt de knoptekst wit. */
+    text-decoration: none; /* Verwijdert de standaard onderstreping van de link. */
+    border-radius: 6px; /* Rondt de hoeken af. */
+    font-size: 16px; /* Bepaalt de tekstgrootte. */
+    font-weight: bold; /* Maakt de tekst vetgedrukt. */
 }
 
+/* De :hover-selector geldt wanneer de muis boven de artikelknop staat. */
 .artikel-knop:hover {
-    background-color: #555;
+    background-color: #555; /* Maakt de achtergrond lichter wanneer je eroverheen beweegt. */
 }
