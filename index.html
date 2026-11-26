@@ -1,602 +1,763 @@
-<!DOCTYPE html> <!-- Geeft aan dat dit document HTML5 gebruikt. -->
-
-
-<html lang="nl"> <!-- Begint de HTML-pagina; lang="nl" geeft aan dat de pagina Nederlands is. -->
-
-
-<head> <!-- Bevat instellingen en informatie over de pagina die niet direct op de pagina zelf staan. -->
-    <meta charset="UTF-8"> <!-- Zorgt dat tekens zoals ë en é goed worden weergegeven. -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Zorgt dat de pagina zich aanpast aan de breedte van het scherm, bijvoorbeeld op een telefoon. -->
-
-
-<title>A5B | Website van Marc Eeland</title> <!-- Stelt de titel in die in het browsertabblad wordt getoond. -->
-
-<style> <!-- Begint het gedeelte met CSS: hiermee wordt de vormgeving van de pagina ingesteld. -->
-
-/* Selecteert alle HTML-elementen op de pagina. /
-* {
-box-sizing: border-box; / Rekent padding en randen mee binnen de opgegeven breedte en hoogte van elementen. */
-}
-
-/* Selecteert de body: het zichtbare gedeelte van de webpagina. /
-body {
-margin: 0; / Verwijdert de standaard buitenruimte rondom de pagina. /
-font-family: Arial, sans-serif; / Gebruikt Arial als lettertype; sans-serif is het alternatieve lettertype. /
-background-color: #f4f6f4; / Geeft de pagina een lichtgrijze achtergrondkleur. /
-color: #222; / Geeft de tekst standaard een donkergrijze kleur. */
-}
-
-/* HEADER */
-
-/* Selecteert elementen met de class 'header'. /
-.header {
-background-color: #4CAF50; / Geeft de header een groene achtergrondkleur. /
-min-height: 130px; / Zorgt dat de header minimaal 130 pixels hoog is. /
-display: flex; / Gebruikt Flexbox om de inhoud van de header in te delen. /
-justify-content: center; / Centreert de inhoud horizontaal. /
-align-items: center; / Centreert de inhoud verticaal. /
-position: relative; / Maakt het mogelijk om onderdelen binnen de header absoluut te positioneren. /
-padding: 20px; / Geeft 20 pixels binnenruimte aan alle kanten van de header. */
-}
-
-/* Selecteert h1-koppen die binnen de header staan. /
-.header h1 {
-font-size: 36px; / Stelt de tekstgrootte van de hoofdtitel in op 36 pixels. /
-margin: 0; / Verwijdert de standaardmarge rondom de hoofdtitel. /
-color: #111; / Geeft de hoofdtitel een bijna zwarte kleur. */
-}
-
-/* Selecteert het element met de class 'home-button'. /
-.home-button {
-position: absolute; / Haalt de Home-knop uit de normale indeling en positioneert hem ten opzichte van de gepositioneerde ouder. /
-top: 20px; / Plaatst de knop 20 pixels vanaf de bovenkant van de ouder. /
-left: 25px; / Plaatst de knop 25 pixels vanaf de linkerkant van de ouder. /
-background-color: #222; / Geeft de knop een donkergrijze achtergrond. /
-color: white; / Maakt de tekst van de knop wit. /
-padding: 11px 20px; / Geeft 11 pixels binnenruimte boven/onder en 20 pixels links/rechts. /
-border-radius: 8px; / Rondt de hoeken van de knop af met een straal van 8 pixels. /
-text-decoration: none; / Verwijdert de standaard onderstreping van de link. /
-font-size: 15px; / Stelt de tekstgrootte van de knop in op 15 pixels. /
-font-weight: bold; / Maakt de tekst van de knop vetgedrukt. */
-}
-
-/* Selecteert de Home-knop wanneer de muisaanwijzer erboven staat. /
-.home-button:hover {
-background-color: #444; / Verandert de achtergrondkleur van de knop naar een lichtere grijstint. */
-}
-
-/* DROPDOWN */
-
-/* Selecteert de container waarin de dropdownknop en de menulijst staan. /
-.dropdown {
-position: absolute; / Positioneert de dropdown los van de normale indeling. /
-top: 20px; / Plaatst de dropdown 20 pixels vanaf de bovenkant van de gepositioneerde ouder. /
-right: 25px; / Plaatst de dropdown 25 pixels vanaf de rechterkant van de gepositioneerde ouder. */
-}
-
-/* Selecteert de knop waarmee het dropdownmenu wordt aangeduid. /
-.dropdown-button {
-background-color: #222; / Geeft de dropdownknop een donkergrijze achtergrond. /
-color: white; / Maakt de tekst van de dropdownknop wit. /
-padding: 11px 20px; / Geeft 11 pixels binnenruimte boven/onder en 20 pixels links/rechts. /
-border: none; / Verwijdert de standaardrand van de knop. /
-border-radius: 8px; / Rondt de hoeken van de knop af met een straal van 8 pixels. /
-cursor: pointer; / Verandert de muisaanwijzer in een handje wanneer je over de knop beweegt. /
-font-size: 15px; / Stelt de tekstgrootte van de knop in op 15 pixels. */
-}
-
-/* Selecteert de lijst met links die onder de dropdownknop verschijnt. /
-.dropdown-content {
-display: none; / Verbergt de menulijst standaard. /
-position: absolute; / Positioneert de menulijst los van de normale indeling. /
-right: 0; / Lijnt de rechterkant van de lijst uit met de rechterkant van de dropdown. /
-top: 100%; / Plaatst de lijst direct onder de dropdowncontainer. /
-background-color: #222; / Geeft de menulijst een donkergrijze achtergrond. /
-min-width: 240px; / Zorgt dat de menulijst minimaal 240 pixels breed is. /
-border-radius: 8px; / Rondt de hoeken van de menulijst af met een straal van 8 pixels. /
-overflow: hidden; / Verbergt inhoud die buiten de grenzen van de menulijst valt. /
-box-shadow: 0 5px 15px rgba(0,0,0,0.2); / Geeft de lijst een schaduw: 0 pixels horizontaal, 5 pixels verticaal, 15 pixels vervaging en 20% dekking. /
-z-index: 100; / Plaatst de menulijst vóór elementen met een lagere z-index. */
-}
-
-/* Selecteert alle links die binnen de dropdownlijst staan. /
-.dropdown-content a {
-display: block; / Laat iedere link als een apart blok op een eigen regel verschijnen. /
-padding: 13px 16px; / Geeft 13 pixels binnenruimte boven/onder en 16 pixels links/rechts. /
-color: white; / Maakt de linktekst wit. /
-text-decoration: none; / Verwijdert de standaard onderstreping van de links. */
-}
-
-/* Selecteert een link in de dropdown wanneer de muisaanwijzer erboven staat. /
-.dropdown-content a:hover {
-background-color: #444; / Verandert de achtergrondkleur van de link naar een lichtere grijstint. */
-}
-
-/* Selecteert de menulijst wanneer de muisaanwijzer boven de dropdowncontainer staat. /
-.dropdown:hover .dropdown-content {
-display: block; / Maakt de eerder verborgen menulijst zichtbaar. */
-}
-
-/* ALGEMENE CONTAINER */
-
-/* Selecteert het element met class 'container', waarin de hoofdinhoud staat. /
-.container {
-width: 90%; / Geeft de container een breedte van 90% van de beschikbare ruimte. /
-max-width: 1100px; / Zorgt dat de container niet breder wordt dan 1100 pixels. /
-margin: 45px auto; / Geeft boven en onder 45 pixels marge; auto centreert de container horizontaal. */
-}
-
-/* ABOUT ME */
-
-/* Selecteert het gedeelte waarin de introductietekst en foto staan. /
-.about-section {
-background-color: white; / Geeft het introductiegedeelte een witte achtergrond. /
-border-radius: 18px; / Rondt de hoeken van het gedeelte af met een straal van 18 pixels. /
-padding: 35px; / Geeft 35 pixels binnenruimte aan alle kanten. /
-display: flex; / Gebruikt Flexbox om de tekst en foto naast elkaar te plaatsen. /
-align-items: center; / Centreert de tekst en foto verticaal. /
-gap: 45px; / Bepaalt de ruimte tussen de tekst en de foto. /
-box-shadow: 0 5px 20px rgba(0,0,0,0.07); / Geeft het gedeelte een schaduw met 5 pixels verticale verplaatsing, 20 pixels vervaging en 7% dekking. */
-}
-
-/* Selecteert het tekstgedeelte van de introductie. /
-.about-text {
-flex: 1; / Laat het tekstgedeelte de beschikbare ruimte binnen de flexcontainer innemen. */
-}
-
-/* Selecteert het kleine label boven de introductietitel. /
-.about-label {
-color: #4CAF50; / Maakt het label groen. /
-font-size: 14px; / Stelt de tekstgrootte van het label in op 14 pixels. /
-font-weight: bold; / Maakt de tekst vetgedrukt. /
-text-transform: uppercase; / Zet alle letters van het label om naar hoofdletters. /
-letter-spacing: 2px; / Zet 2 pixels extra ruimte tussen de letters. */
-}
-
-/* Selecteert de h2-kop binnen het introductietekstgedeelte. /
-.about-text h2 {
-font-size: 34px; / Stelt de tekstgrootte van de kop in op 34 pixels. /
-margin: 12px 0 20px; / Geeft 12 pixels marge boven, 0 links/rechts en 20 pixels onder de kop. */
-}
-
-/* Selecteert de alinea's binnen het introductietekstgedeelte. /
-.about-text p {
-font-size: 16px; / Stelt de tekstgrootte van de alinea's in op 16 pixels. /
-line-height: 1.8; / Maakt de regelafstand 1,8 keer de tekstgrootte. /
-color: #555; / Geeft de alinea's een middelgrijze tekstkleur. /
-margin-bottom: 15px; / Geeft 15 pixels ruimte onder iedere alinea. */
-}
-
-/* Selecteert het gedeelte waarin de introductiefoto staat. /
-.about-photo {
-width: 40%; / Geeft het fotogedeelte een breedte van 40% van de beschikbare ruimte. /
-text-align: center; / Centreert de afbeelding binnen het fotogedeelte. */
-}
-
-/* Selecteert de afbeelding binnen het introductiefotogedeelte. /
-.about-photo img {
-width: 100%; / Laat de afbeelding de volledige breedte van het fotogedeelte innemen. /
-max-width: 350px; / Zorgt dat de afbeelding niet breder wordt dan 350 pixels. /
-height: 350px; / Stelt de hoogte van de afbeelding in op 350 pixels. /
-object-fit: cover; / Laat de afbeelding het kader vullen; een deel kan worden afgesneden om de verhouding te behouden. /
-border-radius: 15px; / Rondt de hoeken van de afbeelding af met een straal van 15 pixels. */
-}
-
-/* VIDEO */
-
-/* Selecteert het gedeelte waarin de video en bijbehorende tekst staan. /
-.video-section {
-margin-top: 45px; / Geeft 45 pixels ruimte boven het videogedeelte. /
-background-color: #222; / Geeft het videogedeelte een donkergrijze achtergrond. /
-color: white; / Maakt de tekst in het videogedeelte standaard wit. /
-border-radius: 18px; / Rondt de hoeken van het videogedeelte af met een straal van 18 pixels. /
-padding: 35px; / Geeft 35 pixels binnenruimte aan alle kanten. /
-box-shadow: 0 5px 20px rgba(0,0,0,0.12); / Geeft het videogedeelte een schaduw met 5 pixels verticale verplaatsing, 20 pixels vervaging en 12% dekking. */
-}
-
-/* Selecteert de h2-kop binnen het videogedeelte. /
-.video-section h2 {
-font-size: 28px; / Stelt de tekstgrootte van de kop in op 28 pixels. /
-margin-top: 0; / Verwijdert de standaardmarge boven de kop. */
-}
-
-/* Selecteert de alinea's binnen het videogedeelte. /
-.video-section p {
-color: #ccc; / Geeft de alinea's een lichtgrijze tekstkleur. /
-line-height: 1.7; / Maakt de regelafstand 1,7 keer de tekstgrootte. /
-font-size: 16px; / Stelt de tekstgrootte van de alinea's in op 16 pixels. */
-}
-
-/* Selecteert de container waarin de video staat. /
-.video-container {
-max-width: 850px; / Beperkt de maximale breedte van de videocontainer tot 850 pixels. /
-margin: 25px auto 0; / Geeft 25 pixels marge boven, centreert horizontaal en geeft 0 pixels marge onder. */
-}
-
-/* Selecteert het iframe waarin de video wordt weergegeven. /
-.video-container iframe {
-width: 100%; / Laat het iframe de volledige breedte van de videocontainer innemen. /
-height: 460px; / Stelt de hoogte van het iframe in op 460 pixels. /
-border: none; / Verwijdert de rand rondom het iframe. /
-border-radius: 12px; / Rondt de hoeken van het iframe af met een straal van 12 pixels. /
-display: block; / Laat het iframe als een blok-element weergeven. */
-}
-
-/* GAMEPROFIELEN */
-
-/* Selecteert het gedeelte met de gameprofielen. /
-.games-section {
-margin-top: 45px; / Geeft 45 pixels ruimte boven het gedeelte met gameprofielen. /
-text-align: center; / Centreert de tekst en inhoud binnen het gedeelte. */
-}
-
-/* Selecteert de h2-kop binnen het gedeelte met gameprofielen. /
-.games-section h2 {
-font-size: 28px; / Stelt de tekstgrootte van de kop in op 28 pixels. /
-margin-bottom: 10px; / Geeft 10 pixels ruimte onder de kop. */
-}
-
-/* Selecteert alleen alinea's die direct in het gameprofielgedeelte staan. /
-.games-section > p {
-color: #666; / Geeft de alinea een grijze tekstkleur. /
-font-size: 16px; / Stelt de tekstgrootte van de alinea in op 16 pixels. /
-margin-bottom: 25px; / Geeft 25 pixels ruimte onder de alinea. */
-}
-
-/* Selecteert de container waarin de gameknoppen staan. /
-.game-buttons {
-display: flex; / Gebruikt Flexbox om de gameknoppen in te delen. /
-justify-content: center; / Centreert de gameknoppen horizontaal. /
-gap: 20px; / Bepaalt de ruimte tussen de gameknoppen. */
-}
-
-/* Deze regel is het oorspronkelijke commentaar uit de code. /
-/ Ik heb hierzo kleuren toegevoegd met behulp van #... en dan getallen. */
-
-/* Selecteert iedere gameknop. /
-.game-button {
-flex: 1; / Laat de gameknoppen de beschikbare ruimte gelijk verdelen. /
-max-width: 350px; / Zorgt dat een gameknop niet breder wordt dan 350 pixels. /
-background-color: white; / Geeft de gameknop een witte achtergrond. /
-color: #222; / Geeft de tekst van de gameknop een donkergrijze kleur. /
-text-decoration: none; / Verwijdert de standaard onderstreping van de link. /
-padding: 25px; / Geeft 25 pixels binnenruimte aan alle kanten. /
-border-radius: 14px; / Rondt de hoeken van de gameknop af met een straal van 14 pixels. /
-font-size: 18px; / Stelt de tekstgrootte in op 18 pixels. /
-font-weight: bold; / Maakt de tekst vetgedrukt. /
-box-shadow: 0 5px 18px rgba(0,0,0,0.07); / Geeft de knop een schaduw met 5 pixels verticale verplaatsing, 18 pixels vervaging en 7% dekking. /
-border-bottom: 4px solid #4CAF50; / Geeft de onderkant van de knop een 4 pixels dikke, doorgetrokken groene rand. /
-transition: 0.2s; / Laat veranderingen die een overgang ondersteunen in 0,2 seconden verlopen. */
-}
-
-/* Selecteert een gameknop wanneer de muisaanwijzer erboven staat. /
-.game-button:hover {
-transform: translateY(-5px); / Verplaatst de knop 5 pixels omhoog wanneer de muisaanwijzer erboven staat. /
-box-shadow: 0 10px 22px rgba(0,0,0,0.12); / Maakt de schaduw groter en iets donkerder wanneer de muisaanwijzer erboven staat. */
-}
-
-/* Selecteert de emoji of het pictogram in een gameknop. /
-.game-icon {
-display: block; / Laat het pictogram op een eigen regel staan. /
-font-size: 32px; / Stelt de grootte van het pictogram in op 32 pixels. /
-margin-bottom: 10px; / Geeft 10 pixels ruimte onder het pictogram. */
-}
-
-/* Selecteert de korte uitleg onder de naam van een gameprofiel. /
-.game-description {
-display: block; / Laat de beschrijving op een eigen regel staan. /
-font-size: 13px; / Stelt de tekstgrootte van de beschrijving in op 13 pixels. /
-font-weight: normal; / Zorgt dat de beschrijving niet vetgedrukt is. /
-color: #777; / Geeft de beschrijving een grijze tekstkleur. /
-margin-top: 8px; / Geeft 8 pixels ruimte boven de beschrijving. */
-}
-
-/* FOOTER */
-
-/* Selecteert de footer onderaan de pagina. /
-footer {
-text-align: center; / Centreert de tekst in de footer. /
-padding: 25px; / Geeft 25 pixels binnenruimte aan alle kanten. /
-margin-top: 55px; / Geeft 55 pixels ruimte boven de footer. /
-background-color: #222; / Geeft de footer een donkergrijze achtergrond. /
-color: #aaa; / Geeft de tekst in de footer een lichtgrijze kleur. */
-}
-
-/* MOBIEL */
-
-/* De regels binnen deze media query gelden alleen als het scherm maximaal 700 pixels breed is. */
-@media (max-width: 700px) {
-
-/* Selecteert de header op schermen van maximaal 700 pixels breed. /
-.header {
-min-height: 150px; / Zorgt dat de header op een klein scherm minimaal 150 pixels hoog is. /
-padding-top: 65px; / Geeft 65 pixels binnenruimte boven de inhoud van de header. */
-}
-
-/* Selecteert de hoofdtitel in de header op een klein scherm. /
-.header h1 {
-font-size: 28px; / Verkleint de titeltekst naar 28 pixels. */
-}
-
-/* Selecteert de Home-knop op een klein scherm. /
-.home-button {
-left: 12px; / Plaatst de knop 12 pixels vanaf de linkerkant. /
-top: 12px; / Plaatst de knop 12 pixels vanaf de bovenkant. /
-padding: 9px 13px; / Geeft 9 pixels binnenruimte boven/onder en 13 pixels links/rechts. */
-}
-
-/* Selecteert de dropdowncontainer op een klein scherm. /
-.dropdown {
-right: 12px; / Plaatst de dropdown 12 pixels vanaf de rechterkant. /
-top: 12px; / Plaatst de dropdown 12 pixels vanaf de bovenkant. */
-}
-
-/* Selecteert de dropdownknop op een klein scherm. /
-.dropdown-button {
-padding: 9px 13px; / Geeft 9 pixels binnenruimte boven/onder en 13 pixels links/rechts. */
-}
-
-/* Selecteert het introductiegedeelte op een klein scherm. /
-.about-section {
-flex-direction: column; / Zet de tekst en foto onder elkaar in plaats van naast elkaar. /
-padding: 25px; / Geeft 25 pixels binnenruimte aan alle kanten. /
-gap: 25px; / Bepaalt 25 pixels ruimte tussen de tekst en de foto. */
-}
-
-/* Selecteert het fotogedeelte op een klein scherm. /
-.about-photo {
-width: 100%; / Laat het fotogedeelte de volledige beschikbare breedte innemen. */
-}
-
-/* Selecteert de introductiefoto op een klein scherm. /
-.about-photo img {
-height: auto; / Laat de hoogte automatisch aanpassen aan de afbeeldingsverhouding. /
-max-height: 350px; / Zorgt dat de afbeelding maximaal 350 pixels hoog wordt. */
-}
-
-/* Selecteert de introductiekop op een klein scherm. /
-.about-text h2 {
-font-size: 28px; / Verkleint de koptekst naar 28 pixels. */
-}
-
-/* Selecteert het videogedeelte op een klein scherm. /
-.video-section {
-padding: 25px; / Geeft 25 pixels binnenruimte aan alle kanten. */
-}
-
-/* Selecteert de video op een klein scherm. /
-.video-container iframe {
-height: 250px; / Maakt het video-iframe 250 pixels hoog. */
-}
-
-/* Selecteert de container met gameknoppen op een klein scherm. /
-.game-buttons {
-flex-direction: column; / Zet de gameknoppen onder elkaar in plaats van naast elkaar. /
-align-items: center; / Centreert de gameknoppen horizontaal binnen de container. */
-}
-
-/* Selecteert iedere gameknop op een klein scherm. /
-.game-button {
-width: 100%; / Geeft de gameknop een breedte van 100% van de beschikbare ruimte. */
-}
-}
-
-</style> <!-- Eindigt het CSS-gedeelte. -->
-
-</head> <!-- Eindigt het head-gedeelte met instellingen en de paginatitel. -->
-
-
-<body> <!-- Begint het zichtbare gedeelte van de webpagina. -->
-
-
-<!-- HEADER -->
-
-<!-- Begint de header: het bovenste gedeelte van de website. -->
-<header class="header">
-
-<!-- Maakt een link naar de homepage. De class 'home-button' zorgt voor de vormgeving van de knop. -->
-<a href="index.html" class="home-button">
-Home <!-- De tekst die op de Home-knop wordt weergegeven. -->
-</a>
-
-<!-- De h1 is de hoofdtitel van de website. -->
-<h1>Website van Marc Eeland</h1>
-
-<!-- Begint de container van het dropdownmenu. -->
-<div class="dropdown">
-
-<!-- Maakt de knop die het dropdownmenu aanduidt. -->
-<button class="dropdown-button">
-Onderwerpen ▼ <!-- De tekst op de dropdownknop; het pijltje geeft aan dat er een menu is. -->
-</button>
-
-<!-- Begint de lijst met links die bij het dropdownmenu hoort. -->
-<div class="dropdown-content">
-
-<!-- Link naar de pagina over invoer, verwerking en uitvoer. -->
-<a href="invoer-verwerking-uitvoer.html">
-Invoer - Verwerking - Uitvoer <!-- De zichtbare tekst van deze link. -->
-</a>
-
-<!-- Link naar de pagina over het binaire stelsel. -->
-<a href="binairstelsel.html">
-Binair stelsel <!-- De zichtbare tekst van deze link. -->
-</a>
-
-<!-- Link naar de pagina over kleurmodellen. -->
-<a href="kleurmodellen.html">
-Kleurmodellen <!-- De zichtbare tekst van deze link. -->
-</a>
-
-<!-- Link naar de pagina over compressie. -->
-<a href="compressie.html">
-Compressie: Bitmap/vector <!-- De zichtbare tekst van deze link. -->
-</a>
-
-<!-- Link naar de pagina over kunstmatige intelligentie. -->
-<a href="ai.html">
-AI <!-- De zichtbare tekst van deze link. -->
-</a>
-
-</div> <!-- Eindigt de lijst met dropdownlinks. -->
-</div> <!-- Eindigt de dropdowncontainer. -->
-
-</header> <!-- Eindigt de header. -->
-
-<!-- Begint de main: hierin staat de belangrijkste inhoud van de pagina. -->
-<main class="container">
-
-<!-- ABOUT ME -->
-
-<!-- Begint het gedeelte waarin de websitebezoeker kennismaakt met Marc. -->
-<section class="about-section">
-
-<!-- Begint het gedeelte met de introductietekst. -->
-<div class="about-text">
-
-<!-- Toont een klein label boven de introductietitel. -->
-<span class="about-label">Even voorstellen</span>
-
-<!-- De h2 is de titel van het introductiegedeelte. -->
-<h2>Hey, ik ben Marc! 👋</h2>
-
-<!-- Deze alinea vertelt op welke school en in welke klas Marc zit en welke sport hij doet. -->
-<p>
-Ik ben Marc Eeland en ik zit op het Vlietland College
-in de klas A5B. In mijn vrije tijd voetbal ik bij
-Ter Leede in Sassenheim.
-</p>
-
-<!-- Deze alinea vertelt welke games Marc leuk vindt. -->
-<p>
-Daarnaast ben ik gek op gamen. Mijn favoriete games
-zijn onder andere Fortnite en Rocket League.
-</p>
-
-<!-- Deze alinea vertelt waarom de website is gemaakt en wat Marc ervan heeft geleerd. -->
-<p>
-Deze website heb ik gemaakt als eindopdracht voor
-informatica. Tijdens het maken heb ik veel geleerd
-over webdevelopment, vormgeving en verschillende
-onderwerpen binnen de informatica.
-</p>
-
-</div> <!-- Eindigt het tekstgedeelte van de introductie. -->
-
-<!-- Begint het gedeelte waarin de introductiefoto staat. -->
-<div class="about-photo">
-
-<!-- Oorspronkelijk commentaar: deze regel geeft aan dat de foto vervangen kan worden door een eigen foto. -->
-<!-- VERVANG DIT DOOR JE EIGEN FOTO -->
-
-<!-- Toont de foto. src geeft de locatie van het afbeeldingsbestand aan; alt geeft een beschrijving voor als de foto niet kan worden weergegeven of voor schermlezers. -->
-<img
+ <!-- Declareert dat dit document HTML5 gebruikt. -->
+<!DOCTYPE html>
+    <!-- Begint het HTML-document en geeft aan dat de taal Nederlands is. -->
+<html lang="nl">
+
+    <!-- Begint het gedeelte met instellingen en metadata van de pagina. -->
+<head>
+    <!-- Stelt de tekencodering in zodat onder andere Nederlandse tekens goed worden weergegeven. -->
+    <meta charset="UTF-8">
+    <!-- Zorgt ervoor dat de pagina op mobiele schermen de schermbreedte gebruikt. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Stelt de titel in die in het browsertabblad verschijnt. -->
+    <title>A5B | Website van Marc Eeland</title>
+
+    <!-- Het CSS-gedeelte bevat de vormgeving van de homepage. -->
+    <style>
+        * {
+            /* Bepaalt hoe breedte en hoogte worden berekend, inclusief padding en rand. Waarde: border-box */
+            box-sizing: border-box;
+        }
+
+        /* Selector: bepaalt op welke HTML-elementen deze stijlregels van toepassing zijn. */
+        body {
+            /* Stelt de buitenruimte rondom het element in. Waarde: 0 */
+            margin: 0;
+            /* Kiest het lettertype. Waarde: Arial, sans-serif */
+            font-family: Arial, sans-serif;
+            /* Stelt de achtergrondkleur in. Waarde: #f4f6f4 */
+            background-color: #f4f6f4;
+            /* Stelt de tekstkleur in. Waarde: #222 */
+            color: #222;
+        }
+
+        /* HEADER */
+
+        /* Selector: bepaalt op welke HTML-elementen deze stijlregels van toepassing zijn. */
+        .header {
+            /* Stelt de achtergrondkleur in. Waarde: #4CAF50 */
+            background-color: #4CAF50;
+            /* Stelt de minimale hoogte in. Waarde: 130px */
+            min-height: 130px;
+            /* Bepaalt hoe het element wordt weergegeven. Waarde: flex */
+            display: flex;
+            /* Lijnt flex-items uit langs de hoofdas. Waarde: center */
+            justify-content: center;
+            /* Lijnt flex-items uit langs de dwarsas. Waarde: center */
+            align-items: center;
+            /* Bepaalt hoe het element wordt gepositioneerd. Waarde: relative */
+            position: relative;
+            /* Stelt de binnenruimte tussen inhoud en rand in. Waarde: 20px */
+            padding: 20px;
+        }
+
+        /* Selector: bepaalt op welke HTML-elementen deze stijlregels van toepassing zijn. */
+        .header h1 {
+            /* Stelt de tekstgrootte in. Waarde: 36px */
+            font-size: 36px;
+            /* Stelt de buitenruimte rondom het element in. Waarde: 0 */
+            margin: 0;
+            /* Stelt de tekstkleur in. Waarde: #111 */
+            color: #111;
+        }
+
+        /* Selector: bepaalt op welke HTML-elementen deze stijlregels van toepassing zijn. */
+        .home-button {
+            /* Bepaalt hoe het element wordt gepositioneerd. Waarde: absolute */
+            position: absolute;
+            /* Stelt de afstand tot de bovenkant van het positioneringsgebied in. Waarde: 20px */
+            top: 20px;
+            /* Stelt de afstand tot de linkerkant van het positioneringsgebied in. Waarde: 25px */
+            left: 25px;
+            /* Stelt de achtergrondkleur in. Waarde: #222 */
+            background-color: #222;
+            /* Stelt de tekstkleur in. Waarde: white */
+            color: white;
+            /* Stelt de binnenruimte tussen inhoud en rand in. Waarde: 11px 20px */
+            padding: 11px 20px;
+            /* Rondt de hoeken van de rand af. Waarde: 8px */
+            border-radius: 8px;
+            /* Stelt tekstopmaak zoals onderstrepen in. Waarde: none */
+            text-decoration: none;
+            /* Stelt de tekstgrootte in. Waarde: 15px */
+            font-size: 15px;
+            /* Stelt de dikte van de tekst in. Waarde: bold */
+            font-weight: bold;
+        }
+
+        /* Selector: bepaalt op welke HTML-elementen deze stijlregels van toepassing zijn. */
+        .home-button:hover {
+            /* Stelt de achtergrondkleur in. Waarde: #444 */
+            background-color: #444;
+        }
+
+        /* DROPDOWN */
+
+        /* Selector: bepaalt op welke HTML-elementen deze stijlregels van toepassing zijn. */
+        .dropdown {
+            /* Bepaalt hoe het element wordt gepositioneerd. Waarde: absolute */
+            position: absolute;
+            /* Stelt de afstand tot de bovenkant van het positioneringsgebied in. Waarde: 20px */
+            top: 20px;
+            /* Stelt de afstand tot de rechterkant van het positioneringsgebied in. Waarde: 25px */
+            right: 25px;
+        }
+
+        /* Selector: bepaalt op welke HTML-elementen deze stijlregels van toepassing zijn. */
+        .dropdown-button {
+            /* Stelt de achtergrondkleur in. Waarde: #222 */
+            background-color: #222;
+            /* Stelt de tekstkleur in. Waarde: white */
+            color: white;
+            /* Stelt de binnenruimte tussen inhoud en rand in. Waarde: 11px 20px */
+            padding: 11px 20px;
+            /* Stelt de rand in. Waarde: none */
+            border: none;
+            /* Rondt de hoeken van de rand af. Waarde: 8px */
+            border-radius: 8px;
+            /* Bepaalt welke muiscursor wordt getoond. Waarde: pointer */
+            cursor: pointer;
+            /* Stelt de tekstgrootte in. Waarde: 15px */
+            font-size: 15px;
+        }
+
+        /* Selector: bepaalt op welke HTML-elementen deze stijlregels van toepassing zijn. */
+        .dropdown-content {
+            /* Bepaalt hoe het element wordt weergegeven. Waarde: none */
+            display: none;
+            /* Bepaalt hoe het element wordt gepositioneerd. Waarde: absolute */
+            position: absolute;
+            /* Stelt de afstand tot de rechterkant van het positioneringsgebied in. Waarde: 0 */
+            right: 0;
+            /* Stelt de afstand tot de bovenkant van het positioneringsgebied in. Waarde: 100% */
+            top: 100%;
+            /* Stelt de achtergrondkleur in. Waarde: #222 */
+            background-color: #222;
+            /* Stelt de minimale breedte in. Waarde: 240px */
+            min-width: 240px;
+            /* Rondt de hoeken van de rand af. Waarde: 8px */
+            border-radius: 8px;
+            /* Bepaalt wat er gebeurt met inhoud die buiten het element valt. Waarde: hidden */
+            overflow: hidden;
+            /* Voegt een schaduw toe. Waarde: 0 5px 15px rgba(0,0,0,0.2) */
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            /* Bepaalt de stapelvolgorde van gepositioneerde elementen. Waarde: 100 */
+            z-index: 100;
+        }
+
+        /* Selector: bepaalt op welke HTML-elementen deze stijlregels van toepassing zijn. */
+        .dropdown-content a {
+            /* Bepaalt hoe het element wordt weergegeven. Waarde: block */
+            display: block;
+            /* Stelt de binnenruimte tussen inhoud en rand in. Waarde: 13px 16px */
+            padding: 13px 16px;
+            /* Stelt de tekstkleur in. Waarde: white */
+            color: white;
+            /* Stelt tekstopmaak zoals onderstrepen in. Waarde: none */
+            text-decoration: none;
+        }
+
+        /* Selector: bepaalt op welke HTML-elementen deze stijlregels van toepassing zijn. */
+        .dropdown-content a:hover {
+            /* Stelt de achtergrondkleur in. Waarde: #444 */
+            background-color: #444;
+        }
+
+        /* Selector: bepaalt op welke HTML-elementen deze stijlregels van toepassing zijn. */
+        .dropdown:hover .dropdown-content {
+            /* Bepaalt hoe het element wordt weergegeven. Waarde: block */
+            display: block;
+        }
+
+        /* ALGEMENE CONTAINER */
+
+        /* Selector: bepaalt op welke HTML-elementen deze stijlregels van toepassing zijn. */
+        .container {
+            /* Stelt de breedte in. Waarde: 90% */
+            width: 90%;
+            /* Stelt de maximale breedte in. Waarde: 1100px */
+            max-width: 1100px;
+            /* Stelt de buitenruimte rondom het element in. Waarde: 45px auto */
+            margin: 45px auto;
+        }
+
+        /* ABOUT ME */
+
+        /* Selector: bepaalt op welke HTML-elementen deze stijlregels van toepassing zijn. */
+        .about-section {
+            /* Stelt de achtergrondkleur in. Waarde: white */
+            background-color: white;
+            /* Rondt de hoeken van de rand af. Waarde: 18px */
+            border-radius: 18px;
+            /* Stelt de binnenruimte tussen inhoud en rand in. Waarde: 35px */
+            padding: 35px;
+            /* Bepaalt hoe het element wordt weergegeven. Waarde: flex */
+            display: flex;
+            /* Lijnt flex-items uit langs de dwarsas. Waarde: center */
+            align-items: center;
+            /* Stelt de ruimte tussen flex- of grid-items in. Waarde: 45px */
+            gap: 45px;
+            /* Voegt een schaduw toe. Waarde: 0 5px 20px rgba(0,0,0,0.07) */
+            box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+        }
+
+        /* Selector: bepaalt op welke HTML-elementen deze stijlregels van toepassing zijn. */
+        .about-text {
+            /* Bepaalt hoe een flex-item beschikbare ruimte verdeelt. Waarde: 1 */
+            flex: 1;
+        }
+
+        /* Selector: bepaalt op welke HTML-elementen deze stijlregels van toepassing zijn. */
+        .about-label {
+            /* Stelt de tekstkleur in. Waarde: #4CAF50 */
+            color: #4CAF50;
+            /* Stelt de tekstgrootte in. Waarde: 14px */
+            font-size: 14px;
+            /* Stelt de dikte van de tekst in. Waarde: bold */
+            font-weight: bold;
+            /* Past de schrijfwijze van tekst aan. Waarde: uppercase */
+            text-transform: uppercase;
+            /* Stelt de ruimte tussen letters in. Waarde: 2px */
+            letter-spacing: 2px;
+        }
+
+        /* Selector: bepaalt op welke HTML-elementen deze stijlregels van toepassing zijn. */
+        .about-text h2 {
+            /* Stelt de tekstgrootte in. Waarde: 34px */
+            font-size: 34px;
+            /* Stelt de buitenruimte rondom het element in. Waarde: 12px 0 20px */
+            margin: 12px 0 20px;
+        }
+
+        /* Selector: bepaalt op welke HTML-elementen deze stijlregels van toepassing zijn. */
+        .about-text p {
+            /* Stelt de tekstgrootte in. Waarde: 16px */
+            font-size: 16px;
+            /* Stelt de regelafstand in. Waarde: 1.8 */
+            line-height: 1.8;
+            /* Stelt de tekstkleur in. Waarde: #555 */
+            color: #555;
+            /* Stelt de buitenruimte onder het element in. Waarde: 15px */
+            margin-bottom: 15px;
+        }
+
+        /* Selector: bepaalt op welke HTML-elementen deze stijlregels van toepassing zijn. */
+        .about-photo {
+            /* Stelt de breedte in. Waarde: 40% */
+            width: 40%;
+            /* Stelt de horizontale uitlijning van tekst in. Waarde: center */
+            text-align: center;
+        }
+
+        /* Selector: bepaalt op welke HTML-elementen deze stijlregels van toepassing zijn. */
+        .about-photo img {
+            /* Stelt de breedte in. Waarde: 100% */
+            width: 100%;
+            /* Stelt de maximale breedte in. Waarde: 350px */
+            max-width: 350px;
+            /* Stelt de hoogte in. Waarde: 350px */
+            height: 350px;
+            /* Bepaalt hoe een afbeelding in het beschikbare kader past. Waarde: cover */
+            object-fit: cover;
+            /* Rondt de hoeken van de rand af. Waarde: 15px */
+            border-radius: 15px;
+        }
+
+        /* VIDEO */
+
+        /* Selector: bepaalt op welke HTML-elementen deze stijlregels van toepassing zijn. */
+        .video-section {
+            /* Stelt de buitenruimte boven het element in. Waarde: 45px */
+            margin-top: 45px;
+            /* Stelt de achtergrondkleur in. Waarde: #222 */
+            background-color: #222;
+            /* Stelt de tekstkleur in. Waarde: white */
+            color: white;
+            /* Rondt de hoeken van de rand af. Waarde: 18px */
+            border-radius: 18px;
+            /* Stelt de binnenruimte tussen inhoud en rand in. Waarde: 35px */
+            padding: 35px;
+            /* Voegt een schaduw toe. Waarde: 0 5px 20px rgba(0,0,0,0.12) */
+            box-shadow: 0 5px 20px rgba(0,0,0,0.12);
+        }
+
+        /* Selector: bepaalt op welke HTML-elementen deze stijlregels van toepassing zijn. */
+        .video-section h2 {
+            /* Stelt de tekstgrootte in. Waarde: 28px */
+            font-size: 28px;
+            /* Stelt de buitenruimte boven het element in. Waarde: 0 */
+            margin-top: 0;
+        }
+
+        /* Selector: bepaalt op welke HTML-elementen deze stijlregels van toepassing zijn. */
+        .video-section p {
+            /* Stelt de tekstkleur in. Waarde: #ccc */
+            color: #ccc;
+            /* Stelt de regelafstand in. Waarde: 1.7 */
+            line-height: 1.7;
+            /* Stelt de tekstgrootte in. Waarde: 16px */
+            font-size: 16px;
+        }
+
+        /* Selector: bepaalt op welke HTML-elementen deze stijlregels van toepassing zijn. */
+        .video-container {
+            /* Stelt de maximale breedte in. Waarde: 850px */
+            max-width: 850px;
+            /* Stelt de buitenruimte rondom het element in. Waarde: 25px auto 0 */
+            margin: 25px auto 0;
+        }
+
+        /* Selector: bepaalt op welke HTML-elementen deze stijlregels van toepassing zijn. */
+        .video-container iframe {
+            /* Stelt de breedte in. Waarde: 100% */
+            width: 100%;
+            /* Stelt de hoogte in. Waarde: 460px */
+            height: 460px;
+            /* Stelt de rand in. Waarde: none */
+            border: none;
+            /* Rondt de hoeken van de rand af. Waarde: 12px */
+            border-radius: 12px;
+            /* Bepaalt hoe het element wordt weergegeven. Waarde: block */
+            display: block;
+        }
+
+        /* GAMEPROFIELEN */
+
+        /* Selector: bepaalt op welke HTML-elementen deze stijlregels van toepassing zijn. */
+        .games-section {
+            /* Stelt de buitenruimte boven het element in. Waarde: 45px */
+            margin-top: 45px;
+            /* Stelt de horizontale uitlijning van tekst in. Waarde: center */
+            text-align: center;
+        }
+
+        /* Selector: bepaalt op welke HTML-elementen deze stijlregels van toepassing zijn. */
+        .games-section h2 {
+            /* Stelt de tekstgrootte in. Waarde: 28px */
+            font-size: 28px;
+            /* Stelt de buitenruimte onder het element in. Waarde: 10px */
+            margin-bottom: 10px;
+        }
+
+        /* Selector: bepaalt op welke HTML-elementen deze stijlregels van toepassing zijn. */
+        .games-section > p {
+            /* Stelt de tekstkleur in. Waarde: #666 */
+            color: #666;
+            /* Stelt de tekstgrootte in. Waarde: 16px */
+            font-size: 16px;
+            /* Stelt de buitenruimte onder het element in. Waarde: 25px */
+            margin-bottom: 25px;
+        }
+
+        /* Selector: bepaalt op welke HTML-elementen deze stijlregels van toepassing zijn. */
+        .game-buttons {
+            /* Bepaalt hoe het element wordt weergegeven. Waarde: flex */
+            display: flex;
+            /* Lijnt flex-items uit langs de hoofdas. Waarde: center */
+            justify-content: center;
+            /* Stelt de ruimte tussen flex- of grid-items in. Waarde: 20px */
+            gap: 20px;
+        }
+/*Ik heb hierzo kleuren toegevoegd met behulp van #... en dan getallen. */
+        /* Selector: bepaalt op welke HTML-elementen deze stijlregels van toepassing zijn. */
+        .game-button {
+            /* Bepaalt hoe een flex-item beschikbare ruimte verdeelt. Waarde: 1 */
+            flex: 1;
+            /* Stelt de maximale breedte in. Waarde: 350px */
+            max-width: 350px;
+            /* Stelt de achtergrondkleur in. Waarde: white */
+            background-color: white;
+            /* Stelt de tekstkleur in. Waarde: #222 */
+            color: #222;
+            /* Stelt tekstopmaak zoals onderstrepen in. Waarde: none */
+            text-decoration: none;
+            /* Stelt de binnenruimte tussen inhoud en rand in. Waarde: 25px */
+            padding: 25px;
+            /* Rondt de hoeken van de rand af. Waarde: 14px */
+            border-radius: 14px;
+            /* Stelt de tekstgrootte in. Waarde: 18px */
+            font-size: 18px;
+            /* Stelt de dikte van de tekst in. Waarde: bold */
+            font-weight: bold;
+            /* Voegt een schaduw toe. Waarde: 0 5px 18px rgba(0,0,0,0.07) */
+            box-shadow: 0 5px 18px rgba(0,0,0,0.07);
+            /* Stelt de onderste rand in. Waarde: 4px solid #4CAF50 */
+            border-bottom: 4px solid #4CAF50;
+            /* Stelt een geleidelijke overgang bij CSS-veranderingen in. Waarde: 0.2s */
+            transition: 0.2s;
+        }
+
+        /* Selector: bepaalt op welke HTML-elementen deze stijlregels van toepassing zijn. */
+        .game-button:hover {
+            /* Past een visuele verplaatsing, draaiing of schaal toe. Waarde: translateY(-5px) */
+            transform: translateY(-5px);
+            /* Voegt een schaduw toe. Waarde: 0 10px 22px rgba(0,0,0,0.12) */
+            box-shadow: 0 10px 22px rgba(0,0,0,0.12);
+        }
+
+        /* Selector: bepaalt op welke HTML-elementen deze stijlregels van toepassing zijn. */
+        .game-icon {
+            /* Bepaalt hoe het element wordt weergegeven. Waarde: block */
+            display: block;
+            /* Stelt de tekstgrootte in. Waarde: 32px */
+            font-size: 32px;
+            /* Stelt de buitenruimte onder het element in. Waarde: 10px */
+            margin-bottom: 10px;
+        }
+
+        /* Selector: bepaalt op welke HTML-elementen deze stijlregels van toepassing zijn. */
+        .game-description {
+            /* Bepaalt hoe het element wordt weergegeven. Waarde: block */
+            display: block;
+            /* Stelt de tekstgrootte in. Waarde: 13px */
+            font-size: 13px;
+            /* Stelt de dikte van de tekst in. Waarde: normal */
+            font-weight: normal;
+            /* Stelt de tekstkleur in. Waarde: #777 */
+            color: #777;
+            /* Stelt de buitenruimte boven het element in. Waarde: 8px */
+            margin-top: 8px;
+        }
+
+        /* FOOTER */
+
+        /* Selector: bepaalt op welke HTML-elementen deze stijlregels van toepassing zijn. */
+        footer {
+            /* Stelt de horizontale uitlijning van tekst in. Waarde: center */
+            text-align: center;
+            /* Stelt de binnenruimte tussen inhoud en rand in. Waarde: 25px */
+            padding: 25px;
+            /* Stelt de buitenruimte boven het element in. Waarde: 55px */
+            margin-top: 55px;
+            /* Stelt de achtergrondkleur in. Waarde: #222 */
+            background-color: #222;
+            /* Stelt de tekstkleur in. Waarde: #aaa */
+            color: #aaa;
+        }
+
+        /* MOBIEL */
+
+        @media (max-width: 700px) {
+
+        /* Selector: bepaalt op welke HTML-elementen deze stijlregels van toepassing zijn. */
+            .header {
+                /* Stelt de minimale hoogte in. Waarde: 150px */
+                min-height: 150px;
+                /* Stelt de binnenruimte boven het element in. Waarde: 65px */
+                padding-top: 65px;
+            }
+
+        /* Selector: bepaalt op welke HTML-elementen deze stijlregels van toepassing zijn. */
+            .header h1 {
+                /* Stelt de tekstgrootte in. Waarde: 28px */
+                font-size: 28px;
+            }
+
+        /* Selector: bepaalt op welke HTML-elementen deze stijlregels van toepassing zijn. */
+            .home-button {
+                /* Stelt de afstand tot de linkerkant van het positioneringsgebied in. Waarde: 12px */
+                left: 12px;
+                /* Stelt de afstand tot de bovenkant van het positioneringsgebied in. Waarde: 12px */
+                top: 12px;
+                /* Stelt de binnenruimte tussen inhoud en rand in. Waarde: 9px 13px */
+                padding: 9px 13px;
+            }
+
+        /* Selector: bepaalt op welke HTML-elementen deze stijlregels van toepassing zijn. */
+            .dropdown {
+                /* Stelt de afstand tot de rechterkant van het positioneringsgebied in. Waarde: 12px */
+                right: 12px;
+                /* Stelt de afstand tot de bovenkant van het positioneringsgebied in. Waarde: 12px */
+                top: 12px;
+            }
+
+        /* Selector: bepaalt op welke HTML-elementen deze stijlregels van toepassing zijn. */
+            .dropdown-button {
+                /* Stelt de binnenruimte tussen inhoud en rand in. Waarde: 9px 13px */
+                padding: 9px 13px;
+            }
+
+        /* Selector: bepaalt op welke HTML-elementen deze stijlregels van toepassing zijn. */
+            .about-section {
+                /* Bepaalt de richting waarin flex-items staan. Waarde: column */
+                flex-direction: column;
+                /* Stelt de binnenruimte tussen inhoud en rand in. Waarde: 25px */
+                padding: 25px;
+                /* Stelt de ruimte tussen flex- of grid-items in. Waarde: 25px */
+                gap: 25px;
+            }
+
+        /* Selector: bepaalt op welke HTML-elementen deze stijlregels van toepassing zijn. */
+            .about-photo {
+                /* Stelt de breedte in. Waarde: 100% */
+                width: 100%;
+            }
+
+        /* Selector: bepaalt op welke HTML-elementen deze stijlregels van toepassing zijn. */
+            .about-photo img {
+                /* Stelt de hoogte in. Waarde: auto */
+                height: auto;
+                /* Stelt de maximale hoogte in. Waarde: 350px */
+                max-height: 350px;
+            }
+
+        /* Selector: bepaalt op welke HTML-elementen deze stijlregels van toepassing zijn. */
+            .about-text h2 {
+                /* Stelt de tekstgrootte in. Waarde: 28px */
+                font-size: 28px;
+            }
+
+        /* Selector: bepaalt op welke HTML-elementen deze stijlregels van toepassing zijn. */
+            .video-section {
+                /* Stelt de binnenruimte tussen inhoud en rand in. Waarde: 25px */
+                padding: 25px;
+            }
+
+        /* Selector: bepaalt op welke HTML-elementen deze stijlregels van toepassing zijn. */
+            .video-container iframe {
+                /* Stelt de hoogte in. Waarde: 250px */
+                height: 250px;
+            }
+
+        /* Selector: bepaalt op welke HTML-elementen deze stijlregels van toepassing zijn. */
+            .game-buttons {
+                /* Bepaalt de richting waarin flex-items staan. Waarde: column */
+                flex-direction: column;
+                /* Lijnt flex-items uit langs de dwarsas. Waarde: center */
+                align-items: center;
+            }
+
+        /* Selector: bepaalt op welke HTML-elementen deze stijlregels van toepassing zijn. */
+            .game-button {
+                /* Stelt de breedte in. Waarde: 100% */
+                width: 100%;
+            }
+        }
+
+    </style>
+    <!-- Sluit het head-gedeelte af. -->
+</head>
+
+    <!-- Begint de inhoud die op de pagina wordt weergegeven. -->
+<body>
+
+    <!-- HEADER -->
+
+    <!-- Begint de bovenste pagina-balk met titel en navigatie. -->
+    <header class="header">
+
+    <!-- Link-element: verwijst met href naar een andere pagina of website. -->
+        <a href="index.html" class="home-button">
+            Home
+        </a>
+
+    <!-- Hoofdkop van de pagina. -->
+        <h1>Website van Marc Eeland</h1>
+
+    <!-- Container-element: groepeert inhoud zodat die met CSS kan worden opgemaakt. -->
+        <div class="dropdown">
+
+    <!-- Knop waarmee de gebruiker een actie kan uitvoeren. -->
+            <button class="dropdown-button">
+                Onderwerpen ▼
+            </button>
+
+    <!-- Container-element: groepeert inhoud zodat die met CSS kan worden opgemaakt. -->
+            <div class="dropdown-content">
+
+    <!-- Link-element: verwijst met href naar een andere pagina of website. -->
+                <a href="invoer-verwerking-uitvoer.html">
+                    Invoer - Verwerking - Uitvoer
+                </a>
+
+    <!-- Link-element: verwijst met href naar een andere pagina of website. -->
+                <a href="binairstelsel.html">
+                    Binair stelsel
+                </a>
+
+    <!-- Link-element: verwijst met href naar een andere pagina of website. -->
+                <a href="kleurmodellen.html">
+                    Kleurmodellen
+                </a>
+
+    <!-- Link-element: verwijst met href naar een andere pagina of website. -->
+                <a href="compressie.html">
+                    Compressie: Bitmap/vector
+                </a>
+
+    <!-- Link-element: verwijst met href naar een andere pagina of website. -->
+                <a href="ai.html">
+                    AI
+                </a>
+
+            </div>
+        </div>
+
+    <!-- Beëindigt de bovenste pagina-balk. -->
+    </header>
+
+
+    <!-- Begint het hoofdgedeelte van de homepage. -->
+    <main class="container">
+
+        <!-- ABOUT ME -->
+
+    <!-- Begint het introductiegedeelte met persoonlijke tekst en foto. -->
+        <section class="about-section">
+
+    <!-- Container-element: groepeert inhoud zodat die met CSS kan worden opgemaakt. -->
+            <div class="about-text">
+
+    <!-- Inline-element: markeert een klein stukje tekst voor opmaak. -->
+                <span class="about-label">Even voorstellen</span>
+
+    <!-- Kop van een onderdeel van de pagina. -->
+                <h2>Hey, ik ben Marc! 👋</h2>
+
+    <!-- Paragraaf met tekst. -->
+                <p>
+                    Ik ben Marc Eeland en ik zit op het Vlietland College
+                    in de klas A5B. In mijn vrije tijd voetbal ik bij
+                    Ter Leede in Sassenheim.
+                </p>
+
+    <!-- Paragraaf met tekst. -->
+                <p>
+                    Daarnaast ben ik gek op gamen. Mijn favoriete games
+                    zijn onder andere Fortnite en Rocket League.
+                </p>
+
+    <!-- Paragraaf met tekst. -->
+                <p>
+                    Deze website heb ik gemaakt als eindopdracht voor
+                    informatica. Tijdens het maken heb ik veel geleerd
+                    over webdevelopment, vormgeving en verschillende
+                    onderwerpen binnen de informatica.
+                </p>
+
+            </div>
+
+    <!-- Container-element: groepeert inhoud zodat die met CSS kan worden opgemaakt. -->
+            <div class="about-photo">
+
+    <!-- Afbeelding; src geeft het bestand aan en alt beschrijft de afbeelding. -->
+                <img
                     src="fotos/About me.jpeg"
                     alt="Foto van Marc">
 
-</div> <!-- Eindigt het fotogedeelte van de introductie. -->
+            </div>
 
-</section> <!-- Eindigt het introductiegedeelte. -->
+    <!-- Beëindigt deze inhoudssectie. -->
+        </section>
 
-<!-- VIDEO -->
 
-<!-- Begint het gedeelte met de video. -->
-<section class="video-section">
+        <!-- VIDEO -->
 
-<!-- De h2 is de titel van het videogedeelte. -->
-<h2>🎥 Mijn video</h2>
+    <!-- Begint de sectie met de ingesloten video. -->
+        <section class="video-section">
 
-<!-- Deze alinea legt uit waarom de video op de pagina staat. -->
-<p>
-Hieronder vind je de video die onderdeel is van mijn
-informatica-opdracht.
-</p>
+    <!-- Kop van een onderdeel van de pagina. -->
+            <h2>🎥 Mijn video</h2>
 
-<!-- Begint de container waarin de video wordt geplaatst. -->
-<div class="video-container">
+    <!-- Paragraaf met tekst. -->
+            <p>
+                Hieronder vind je de video die onderdeel is van mijn
+                informatica-opdracht.
+            </p>
 
-<!-- Toont een YouTube-video op de pagina. src bevat de video-link; title geeft de video een titel voor toegankelijkheid; allowfullscreen maakt volledig scherm mogelijk. -->
-<iframe
+    <!-- Container-element: groepeert inhoud zodat die met CSS kan worden opgemaakt. -->
+            <div class="video-container">
+
+    <!-- Ingesloten inhoud van een andere webpagina, hier de video. -->
+                <iframe
                     src="https://www.youtube.com/embed/sK1_ZsEH8Ic?start=7"
                     title="Video"
                     allowfullscreen>
-</iframe>
+                </iframe>
 
-</div> <!-- Eindigt de videocontainer. -->
+            </div>
 
-</section> <!-- Eindigt het videogedeelte. -->
+    <!-- Beëindigt deze inhoudssectie. -->
+        </section>
 
-<!-- GAMEPROFIELEN -->
 
-<!-- Begint het gedeelte met de gameprofielen. -->
-<section class="games-section">
+        <!-- GAMEPROFIELEN -->
 
-<!-- De h2 is de titel van het gameprofielgedeelte. -->
-<h2>🎮 Mijn gameprofielen</h2>
+    <!-- Begint de sectie met gameprofielen. -->
+        <section class="games-section">
 
-<!-- Deze alinea nodigt de bezoeker uit om de gameprofielen te bekijken. -->
-<p>
-Benieuwd naar mijn statistieken? Bekijk mijn profielen!
-</p>
+    <!-- Kop van een onderdeel van de pagina. -->
+            <h2>🎮 Mijn gameprofielen</h2>
 
-<!-- Begint de container waarin de twee gameknoppen staan. -->
-<div class="game-buttons">
+    <!-- Paragraaf met tekst. -->
+            <p>
+                Benieuwd naar mijn statistieken? Bekijk mijn profielen!
+            </p>
 
-<!-- Maakt een link naar het Fortnite-profiel. target="_blank" opent de link in een nieuw tabblad; rel="noopener noreferrer" voorkomt dat de nieuwe pagina de oorspronkelijke pagina via het tabblad kan besturen en voorkomt dat er verwijzingsinformatie wordt meegestuurd; class bepaalt de vormgeving. -->
-<a
+    <!-- Container-element: groepeert inhoud zodat die met CSS kan worden opgemaakt. -->
+            <div class="game-buttons">
+
+    <!-- Link-element: verwijst met href naar een andere pagina of website. -->
+                <a
                     href="https://fortnitetracker.com/fortnite/profile/epic/Kickerman007/matchmaking/overview"
                     target="_blank"
                     rel="noopener noreferrer"
                     class="game-button">
 
-<!-- Toont een richtemoji boven de Fortnite-linktekst. -->
-<span class="game-icon">🎯</span>
+    <!-- Inline-element: markeert een klein stukje tekst voor opmaak. -->
+                    <span class="game-icon">🎯</span>
 
-<!-- De zichtbare naam van de Fortnite-statistiekenlink. -->
-Fortnite Stats
+                    Fortnite Stats
 
-<!-- Begint de korte beschrijving onder de Fortnite-linknaam. -->
-<span class="game-description">
-Bekijk mijn Fortnite-statistieken
-</span> <!-- Eindigt de beschrijving van de Fortnite-link. -->
+    <!-- Inline-element: markeert een klein stukje tekst voor opmaak. -->
+                    <span class="game-description">
+                        Bekijk mijn Fortnite-statistieken
+                    </span>
 
-</a> <!-- Eindigt de link naar het Fortnite-profiel. -->
+                </a>
 
-<!-- Maakt een link naar het Rocket League-profiel. target="_blank" opent de link in een nieuw tabblad; rel="noopener noreferrer" zorgt voor extra veiligheid en privacy; class bepaalt de vormgeving. -->
-<a
+
+    <!-- Link-element: verwijst met href naar een andere pagina of website. -->
+                <a
                     href="https://rocketleague.tracker.network/rocket-league/profile/psn/Qlyxy_/overview"
                     target="_blank"
                     rel="noopener noreferrer"
                     class="game-button">
 
-<!-- Toont een auto-emoji boven de Rocket League-linktekst. -->
-<span class="game-icon">🚗</span>
+    <!-- Inline-element: markeert een klein stukje tekst voor opmaak. -->
+                    <span class="game-icon">🚗</span>
 
-<!-- De zichtbare naam van de Rocket League-statistiekenlink. -->
-Rocket League Stats
+                    Rocket League Stats
 
-<!-- Begint de korte beschrijving onder de Rocket League-linknaam. -->
-<span class="game-description">
-Bekijk mijn Rocket League-statistieken
-</span> <!-- Eindigt de beschrijving van de Rocket League-link. -->
+    <!-- Inline-element: markeert een klein stukje tekst voor opmaak. -->
+                    <span class="game-description">
+                        Bekijk mijn Rocket League-statistieken
+                    </span>
 
-</a> <!-- Eindigt de link naar het Rocket League-profiel. -->
+                </a>
 
-</div> <!-- Eindigt de container met de gameknoppen. -->
+            </div>
 
-</section> <!-- Eindigt het gameprofielgedeelte. -->
+    <!-- Beëindigt deze inhoudssectie. -->
+        </section>
 
-</main> <!-- Eindigt de belangrijkste inhoud van de pagina. -->
+    <!-- Beëindigt het hoofdgedeelte. -->
+    </main>
 
-<!-- FOOTER -->
 
-<!-- Begint de footer: het onderste gedeelte van de website. -->
-<footer>
+    <!-- FOOTER -->
 
-<!-- Toont de copyrighttekst met het jaartal, de naam en de klas. -->
-<p>© 2026 Marc Eeland A5B</p>
+    <!-- Begint de voettekst onderaan de pagina. -->
+    <footer>
 
-</footer> <!-- Eindigt de footer. -->
+    <!-- Paragraaf met tekst. -->
+        <p>© 2026 Marc Eeland A5B</p>
 
-</body> <!-- Eindigt het zichtbare gedeelte van de pagina. -->
-</html> <!-- Eindigt het HTML-document. -->
+    <!-- Beëindigt de voettekst. -->
+    </footer>
+
+    <!-- Sluit de zichtbare pagina-inhoud af. -->
+</body>
+    <!-- Sluit het HTML-document af. -->
+</html>
